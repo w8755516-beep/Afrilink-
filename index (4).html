@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AfriLink — Groupes WhatsApp Afrique</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060a06;
+    --surface: #0c120c;
+    --surface2: #101810;
+    --border: #1a2a1a;
+    --border2: #243624;
+    --green: #2ecc71;
+    --green2: #27ae60;
+    --green-glow: rgba(46,204,113,0.15);
+    --green-dim: rgba(46,204,113,0.06);
+    --amber: #f39c12;
+    --red: #e74c3c;
+    --blue: #3498db;
+    --purple: #9b59b6;
+    --text: #ddeedd;
+    --text2: #8fa88f;
+    --text3: #4a644a;
+    --card: #0a100a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cabinet Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(46,204,113,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46,204,113,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow orb */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -20%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(46,204,113,0.05) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 20px 100px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  header {
+    margin-bottom: 52px;
+    animation: fadeDown 0.7s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .logo-mark {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--green), var(--green2));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 0 32px rgba(46,204,113,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+    flex-shrink: 0;
+  }
+
+  .logo-text h1 {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1;
+    color: var(--text);
+  }
+  .logo-text h1 em { color: var(--green); font-style: normal; }
+
+  .tagline {
+    color: var(--text2);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    margin-top: 8px;
+    padding-left: 62px;
+  }
+
+  .source-pills {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    padding-left: 62px;
+    flex-wrap: wrap;
+  }
+  .source-pill {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .pill-ddg { background: rgba(223,101,45,0.12); color: #df652d; border: 1px solid rgba(223,101,45,0.2); }
+  .pill-claude { background: rgba(139,92,246,0.12); color: #a78bfa; border: 1px solid rgba(139,92,246,0.2); }
+  .pill-live { background: var(--green-dim); color: var(--green); border: 1px solid rgba(46,204,113,0.2);
+    display: flex; align-items: center; gap: 5px; }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 1.5s infinite; }
+
+  /* ── PANELS ── */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.5s cubic-bezier(0.16,1,0.3,1) both;
+    position: relative;
+    overflow: hidden;
+  }
+  .panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(46,204,113,0.2), transparent);
+  }
+
+  .panel-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── COUNTRIES ── */
+  .countries-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .country-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border2);
+    background: var(--card);
+    cursor: pointer;
+    transition: all 0.18s;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--text2);
+    user-select: none;
+  }
+  .country-chip:hover {
+    border-color: var(--green2);
+    color: var(--text);
+    background: var(--green-dim);
+  }
+  .country-chip.active {
+    border-color: var(--green);
+    background: var(--green-glow);
+    color: var(--green);
+    box-shadow: 0 0 14px rgba(46,204,113,0.1);
+  }
+  .country-chip .ck { font-size: 17px; }
+
+  .ctrl-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .ctrl-btn {
+    background: none;
+    border: 1px dashed var(--border2);
+    color: var(--text3);
+    font-size: 12px;
+    padding: 6px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Cabinet Grotesk', sans-serif;
+    transition: all 0.18s;
+  }
+  .ctrl-btn:hover { border-color: var(--green2); color: var(--text2); }
+
+  /* ── DATE ── */
+  .date-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .date-chip {
+    padding: 7px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border2);
+    background: var(--card);
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--text2);
+    transition: all 0.18s;
+    user-select: none;
+  }
+  .date-chip:hover { border-color: var(--amber); color: var(--text); }
+  .date-chip.active {
+    border-color: var(--amber);
+    background: rgba(243,156,18,0.08);
+    color: var(--amber);
+  }
+
+  /* ── KEYWORDS ── */
+  .kw-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kw-chip {
+    padding: 6px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border2);
+    background: var(--card);
+    cursor: pointer;
+    font-size: 12.5px;
+    color: var(--text3);
+    transition: all 0.18s;
+    user-select: none;
+  }
+  .kw-chip:hover { border-color: var(--blue); color: var(--text2); }
+  .kw-chip.active {
+    border-color: var(--blue);
+    background: rgba(52,152,219,0.08);
+    color: #74b9e8;
+  }
+
+  /* ── SEARCH BUTTON ── */
+  .search-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--green), var(--green2));
+    color: #031203;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Clash Display', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 28px rgba(46,204,113,0.3);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .search-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+    transition: left 0.5s;
+  }
+  .search-btn:hover::before { left: 100%; }
+  .search-btn:hover {
+    box-shadow: 0 6px 36px rgba(46,204,113,0.45);
+    transform: translateY(-1px);
+  }
+  .search-btn:active { transform: translateY(0); }
+  .search-btn:disabled {
+    background: var(--border);
+    color: var(--text3);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* ── STATUS ── */
+  .status-bar {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    gap: 12px;
+    align-items: center;
+    font-size: 13.5px;
+    color: var(--text2);
+  }
+  .status-bar.visible { display: flex; animation: fadeUp 0.3s ease both; }
+
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border2);
+    border-top-color: var(--green);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+  }
+
+  .status-steps {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+    align-items: center;
+  }
+  .step {
+    height: 3px;
+    width: 24px;
+    border-radius: 2px;
+    background: var(--border2);
+    transition: background 0.3s;
+  }
+  .step.done { background: var(--green); }
+  .step.active { background: var(--amber); animation: pulse 1s infinite; }
+
+  /* ── RESULTS ── */
+  #results { animation: fadeUp 0.4s ease both; }
+
+  .results-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .results-count {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+  }
+  .results-count em { color: var(--green); font-style: normal; }
+
+  .results-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .action-btn {
+    background: none;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    font-size: 12px;
+    padding: 6px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Cabinet Grotesk', sans-serif;
+    transition: all 0.18s;
+  }
+  .action-btn:hover { border-color: var(--text2); color: var(--text); }
+  .action-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+  /* Source tabs */
+  .source-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .src-tab {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border2);
+    background: var(--card);
+    font-size: 12px;
+    color: var(--text3);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .src-tab.active { border-color: var(--green); color: var(--green); background: var(--green-dim); }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .result-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    transition: all 0.2s;
+    animation: fadeUp 0.4s ease both;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .result-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .result-card:hover::before { opacity: 1; }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+    flex: 1;
+  }
+
+  .src-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .src-ddg { background: rgba(223,101,45,0.15); color: #df652d; }
+  .src-claude { background: rgba(139,92,246,0.15); color: #a78bfa; }
+  .src-mixed { background: var(--green-dim); color: var(--green); }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--surface2);
+    color: var(--text2);
+    border: 1px solid var(--border);
+  }
+  .tag-country { border-color: rgba(46,204,113,0.2); color: var(--green); }
+
+  .join-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px;
+    background: linear-gradient(135deg, #128c7e, #075e54);
+    color: #fff;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    margin-top: auto;
+    box-shadow: 0 2px 12px rgba(18,140,126,0.2);
+  }
+  .join-btn:hover {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+    transform: translateY(-1px);
+  }
+
+  /* Empty / Error states */
+  .state-box {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text3);
+  }
+  .state-box .icon { font-size: 48px; margin-bottom: 16px; }
+  .state-box p { font-size: 14px; line-height: 1.6; max-width: 320px; margin: 0 auto; }
+  .state-box p strong { color: var(--text2); }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.35; } }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 28px 14px 80px; }
+    .tagline, .source-pills { padding-left: 0; margin-top: 10px; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-row">
+      <div class="logo-mark">🌍</div>
+      <div class="logo-text">
+        <h1>Afri<em>Link</em></h1>
+      </div>
+    </div>
+    <p class="tagline">Trouvez des groupes WhatsApp publics d'Afrique francophone · Résultats réels du web</p>
+    <div class="source-pills">
+      <span class="source-pill pill-ddg">🦆 DuckDuckGo</span>
+      <span class="source-pill pill-ddg">🔎 Searx</span>
+      <span class="source-pill pill-claude">📦 CommonCrawl</span>
+      <span class="source-pill pill-claude">⚡ Groq AI</span>
+      <span class="source-pill pill-live"><span class="live-dot"></span>Live</span>
+    </div>
+  </header>
+
+  <!-- PAYS -->
+  <div class="panel" style="animation-delay:0.08s">
+    <div class="panel-label">🗺️ Pays cibles</div>
+    <div class="countries-grid" id="countriesGrid"></div>
+    <div class="ctrl-row">
+      <button class="ctrl-btn" onclick="toggleAll(true)">Tout sélectionner</button>
+      <button class="ctrl-btn" onclick="toggleAll(false)">Tout désélectionner</button>
+    </div>
+  </div>
+
+  <!-- PÉRIODE -->
+  <div class="panel" style="animation-delay:0.2s">
+    <div class="panel-label">📅 Période</div>
+    <div class="date-grid">
+      <div class="date-chip active" data-val="" onclick="selectDate(this,'')">Toutes périodes</div>
+      <div class="date-chip" data-val="day" onclick="selectDate(this,'day')">24h</div>
+      <div class="date-chip" data-val="week" onclick="selectDate(this,'week')">Cette semaine</div>
+      <div class="date-chip" data-val="month" onclick="selectDate(this,'month')">Ce mois</div>
+      <div class="date-chip" data-val="year" onclick="selectDate(this,'year')">Cette année</div>
+    </div>
+  </div>
+
+  <!-- BOUTON -->
+  <button class="search-btn" id="searchBtn" onclick="startSearch()">
+    <span>🔍</span> Lancer la recherche
+  </button>
+
+  <!-- STATUS -->
+  <div class="status-bar" id="statusBar">
+    <div class="spinner"></div>
+    <span id="statusText">Initialisation...</span>
+    <div class="status-steps">
+      <div class="step" id="s1"></div>
+      <div class="step" id="s2"></div>
+      <div class="step" id="s3"></div>
+      <div class="step" id="s4"></div>
+    </div>
+  </div>
+
+  <!-- RÉSULTATS -->
+  <div id="results"></div>
+
+</div>
+
+<script>
+// ── DATA ──
+const COUNTRIES = [
+  { name: "Côte d'Ivoire", flag: "🇨🇮", kw: ["Côte d'Ivoire", "Abidjan", "Ivoirien"] },
+  { name: "Sénégal",       flag: "🇸🇳", kw: ["Sénégal", "Dakar", "Sénégalais"] },
+  { name: "RD Congo",      flag: "🇨🇩", kw: ["Congo RDC", "Kinshasa", "Congolais"] },
+  { name: "Cameroun",      flag: "🇨🇲", kw: ["Cameroun", "Yaoundé", "Douala"] },
+  { name: "Bénin",         flag: "🇧🇯", kw: ["Bénin", "Cotonou", "Béninois"] },
+  { name: "Togo",          flag: "🇹🇬", kw: ["Togo", "Lomé", "Togolais"] },
+  { name: "Niger",         flag: "🇳🇪", kw: ["Niger", "Niamey", "Nigérien"] },
+  { name: "Burkina Faso",  flag: "🇧🇫", kw: ["Burkina Faso", "Ouagadougou"] },
+  { name: "Guinée",        flag: "🇬🇳", kw: ["Guinée", "Conakry", "Guinéen"] },
+  { name: "Mali",          flag: "🇲🇱", kw: ["Mali", "Bamako", "Malien"] },
+  { name: "Congo-Brazza",  flag: "🇨🇬", kw: ["Congo-Brazzaville", "Brazzaville"] },
+  { name: "Gabon",         flag: "🇬🇦", kw: ["Gabon", "Libreville", "Gabonais"] },
+];
+
+let selectedDate = "";
+let activeFilter = "all";
+
+// ── BUILD UI ──
+const grid = document.getElementById('countriesGrid');
+COUNTRIES.forEach((c, i) => {
+  const d = document.createElement('div');
+  d.className = 'country-chip active';
+  d.dataset.i = i;
+  d.innerHTML = `<span class="ck">${c.flag}</span>${c.name}`;
+  d.onclick = () => d.classList.toggle('active');
+  grid.appendChild(d);
+});
+
+function toggleAll(on) {
+  document.querySelectorAll('.country-chip').forEach(c =>
+    on ? c.classList.add('active') : c.classList.remove('active')
+  );
+}
+
+function selectDate(el, val) {
+  document.querySelectorAll('.date-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  selectedDate = val;
+}
+
+function getSelected() {
+  const countries = [...document.querySelectorAll('.country-chip.active')].map(c => COUNTRIES[c.dataset.i]);
+  return { countries };
+}
+
+function setStep(n) {
+  for (let i = 1; i <= 4; i++) {
+    const s = document.getElementById(`s${i}`);
+    s.className = 'step' + (i < n ? ' done' : i === n ? ' active' : '');
+  }
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ── SEARCH ──
+async function startSearch() {
+  const { countries } = getSelected();
+  if (!countries.length) { alert("Sélectionne au moins un pays !"); return; }
+
+  const btn = document.getElementById('searchBtn');
+  const bar = document.getElementById('statusBar');
+  const txt = document.getElementById('statusText');
+  const res = document.getElementById('results');
+
+  btn.disabled = true;
+  bar.className = 'status-bar visible';
+  res.innerHTML = '';
+
+  const countryNames = countries.map(c => c.name).join(', ');
+  const dateLabel = { '': 'toutes périodes', 'day': 'dernières 24h', 'week': 'cette semaine', 'month': 'ce mois', 'year': 'cette année' }[selectedDate];
+
+  setStep(1);
+  txt.textContent = "Construction des requêtes de recherche...";
+  await sleep(500);
+
+  const queries = buildQueries(countries);
+
+  setStep(2);
+  txt.textContent = "DuckDuckGo + Searx + CommonCrawl en cours...";
+
+  setStep(3);
+  txt.textContent = "Groq analyse les résultats...";
+
+  try {
+    const response = await fetch("/api/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        countries: countryNames,
+        queries,
+        dateLabel
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Erreur serveur");
+    }
+
+    setStep(4);
+    txt.textContent = "Formatage des résultats...";
+    await sleep(400);
+
+    const results = (data.results || []).filter(r =>
+      r.link && r.link.match(/https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]{10,}/)
+    );
+
+    renderResults(results, countries);
+
+  } catch(err) {
+    console.error("Search error:", err);
+    txt.textContent = `Erreur : ${err.message}`;
+    document.getElementById('results').innerHTML = `
+      <div class="state-box">
+        <div class="icon">⚠️</div>
+        <p><strong>Erreur de recherche</strong><br>${err.message}</p>
+      </div>`;
+  }
+
+  btn.disabled = false;
+  bar.className = 'status-bar';
+}
+
+function buildQueries(countries) {
+  const queries = [];
+  const seeds = ['rejoindre', 'invitation', 'groupe', 'lien', 'whatsapp', 'communauté', 'membres'];
+  countries.forEach(c => {
+    c.kw.forEach(kw => {
+      queries.push(`"chat.whatsapp.com" "${kw}" groupe rejoindre`);
+      queries.push(`"chat.whatsapp.com/invite" ${kw}`);
+      queries.push(`lien groupe WhatsApp "${kw}" 2024 OR 2025`);
+      queries.push(`rejoindre groupe WhatsApp ${kw} invitation`);
+    });
+    queries.push(`groupes WhatsApp ${c.name} liens actifs`);
+    queries.push(`"chat.whatsapp.com" ${c.name} communauté`);
+  });
+  return queries.sort(() => Math.random() - 0.5).slice(0, 16);
+}
+
+// ── RENDER ──
+function renderResults(results, countries) {
+  const div = document.getElementById('results');
+
+  if (!results.length) {
+    div.innerHTML = `
+      <div class="state-box">
+        <div class="icon">🔍</div>
+        <p><strong>Aucun lien réel trouvé</strong><br>
+        Essaie d'autres pays, thématiques ou une période différente.<br>
+        Les groupes WhatsApp publics sont parfois peu indexés.</p>
+      </div>`;
+    return;
+  }
+
+  const flagMap = {};
+  COUNTRIES.forEach(c => flagMap[c.name] = c.flag);
+
+  const srcGroups = { all: results, DuckDuckGo: [], Web: [], Autre: [] };
+  results.forEach(r => {
+    const src = r.source || 'Autre';
+    if (!srcGroups[src]) srcGroups[src] = [];
+    srcGroups[src].push(r);
+  });
+
+  const availSources = Object.keys(srcGroups).filter(k => k !== 'all' && srcGroups[k].length > 0);
+
+  let html = `
+    <div class="results-meta">
+      <div class="results-count"><em>${results.length}</em> groupe${results.length > 1 ? 's' : ''} trouvé${results.length > 1 ? 's' : ''}</div>
+      <div class="results-actions">
+        <button class="action-btn danger" onclick="document.getElementById('results').innerHTML=''">Effacer</button>
+      </div>
+    </div>`;
+
+  if (availSources.length > 1) {
+    html += `<div class="source-tabs">
+      <div class="src-tab active" onclick="filterSource('all', this)">Tous (${results.length})</div>
+      ${availSources.map(s => `<div class="src-tab" onclick="filterSource('${s}', this)">${s} (${srcGroups[s].length})</div>`).join('')}
+    </div>`;
+  }
+
+  html += `<div class="cards-grid" id="cardsGrid">`;
+
+  results.forEach((r, i) => {
+    const flag = Object.entries(flagMap).find(([k]) => r.country && r.country.toLowerCase().includes(k.toLowerCase().split(' ')[0]))?.[1] || '🌍';
+    const src = r.source || 'Web';
+    const badgeCls = src === 'DuckDuckGo' ? 'src-ddg' : src === 'Claude' ? 'src-claude' : 'src-mixed';
+
+    html += `
+      <div class="result-card" data-source="${src}" style="animation-delay:${i * 0.04}s">
+        <div class="card-header">
+          <div class="card-title">${escHtml(r.title || 'Groupe WhatsApp')}</div>
+          <span class="src-badge ${badgeCls}">${src}</span>
+        </div>
+        <div class="card-tags">
+          <span class="tag tag-country">${flag} ${escHtml(r.country || '')}</span>
+          ${r.topic ? `<span class="tag">📂 ${escHtml(r.topic)}</span>` : ''}
+          <span class="tag">📅 ${escHtml(r.date || 'Récent')}</span>
+        </div>
+        <a class="join-btn" href="${escHtml(r.link)}" target="_blank" rel="noopener noreferrer">
+          💬 Rejoindre le groupe
+        </a>
+      </div>`;
+  });
+
+  html += `</div>`;
+  div.innerHTML = html;
+}
+
+function filterSource(src, el) {
+  document.querySelectorAll('.src-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.result-card').forEach(c => {
+    c.style.display = (src === 'all' || c.dataset.source === src) ? '' : 'none';
+  });
+}
+
+function escHtml(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
